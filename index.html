@@ -1,9 +1,95 @@
-Custom domain
-Custom domain
-Custom domains allow you to serve your site from a domain other than levonyanerik158-dot.github.io. Learn more about configuring custom domains.
+html = r'''<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d35">
+<title>Armenia Vibes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#faf9f5;color:#24352f}
+header{padding:20px 6%;display:flex;justify-content:space-between;background:white;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#174b3d}
+nav a{margin-left:12px;text-decoration:none;color:#33443c;font-size:14px}
+.hero{padding:65px 7%;background:linear-gradient(90deg,#102e28dd,#102e2840),url('https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1500') center/cover;color:white}
+.hero h1{font-size:40px;max-width:550px}
+.hero p{font-size:17px}
+section{padding:40px 6%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #0001}
+.card img{width:100%;height:190px;object-fit:cover}
+.info{padding:17px}
+.info h3{margin:12px 0}
+.location{color:#78837b;font-size:14px}
+.price{font-size:19px;font-weight:bold;margin:14px 0}
+button{background:#1c5847;color:white;border:0;border-radius:8px;padding:13px 18px;font-weight:bold;cursor:pointer}
+.card button{width:100%}
+.about{background:#edf1e9}
+.owner{background:#173d35;color:white;text-align:center;padding:40px 20px}
+footer{text-align:center;padding:25px;color:#777}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:white;border-radius:15px;padding:24px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.modal-box input,.modal-box select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:8px}
+.modal-box label{font-size:14px;font-weight:bold}
+.close{float:right;background:#eee;color:#333}
+.submit{width:100%;background:#16834a}
+@media(max-width:600px){.hero h1{font-size:31px}nav a{font-size:12px;margin-left:6px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ARMENIA VIBES</div>
+<nav><a href="#homes">Жильё</a><a href="#about">О нас</a><a href="#owner">Владельцам</a></nav>
+</header>
+<div class="hero">
+<h1>Открой Армению. Почувствуй атмосферу.</h1>
+<p>Найди место для своего идеального отдыха.</p>
+<button onclick="document.getElementById('homes').scrollIntoView({behavior:'smooth'})">Найти жильё</button>
+</div>
+<section id="homes">
+<h2>Популярное жильё</h2>
+<p>Примеры жилья для демонстрации сайта.</p>
+<div class="cards">
+<div class="card"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800" alt="Квартира"><div class="info"><h3>Уютная квартира</h3><p class="location">Ереван, Армения</p><div class="price">15 000 ֏ / ночь</div><button onclick="book('Уютная квартира — Ереван')">Забронировать</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=800" alt="Дом"><div class="info"><h3>Дом среди природы</h3><p class="location">Дилижан, Армения</p><div class="price">25 000 ֏ / ночь</div><button onclick="book('Дом среди природы — Дилижан')">Забронировать</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800" alt="Вилла"><div class="info"><h3>Вилла для отдыха</h3><p class="location">Севан, Армения</p><div class="price">45 000 ֏ / ночь</div><button onclick="book('Вилла для отдыха — Севан')">Забронировать</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800" alt="Загородный дом"><div class="info"><h3>Горный уют</h3><p class="location">Цахкадзор, Армения</p><div class="price">30 000 ֏ / ночь</div><button onclick="book('Горный уют — Цахкадзор')">Забронировать</button></div></div>
+</div>
+</section>
+<section class="about" id="about"><h2>Почему Armenia Vibes?</h2><p>Находи уютные квартиры, дома и виллы для отдыха по всей Армении.</p></section>
+<section class="owner" id="owner"><h2>У вас есть жильё?</h2><p>Станьте партнёром Armenia Vibes!</p><p>Свяжитесь с нами через WhatsApp.</p><a href="https://wa.me/37498198987?text=Здравствуйте!%20Хочу%20разместить%20жильё%20на%20Armenia%20Vibes." target="_blank" rel="noopener"><button>Стать партнёром</button></a></section>
+<footer>© 2026 ARMENIA VIBES · Discover Armenia</footer>
+<div class="modal" id="booking"><div class="modal-box">
+<button class="close" onclick="closeBooking()">Закрыть ✕</button>
+<h2>Заявка на бронирование</h2><p id="property"></p>
+<form onsubmit="sendBooking(event)">
+<label for="name">Ваше имя</label><input id="name" required placeholder="Введите имя">
+<label for="arrival">Дата заезда</label><input id="arrival" type="date" required>
+<label for="departure">Дата выезда</label><input id="departure" type="date" required>
+<label for="guests">Количество гостей</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+<button class="submit" type="submit">Отправить в WhatsApp</button>
+</form></div></div>
+<script>
+let selectedProperty='';
+function book(property){selectedProperty=property;document.getElementById('property').textContent=property;document.getElementById('booking').style.display='flex';}
+function closeBooking(){document.getElementById('booking').style.display='none';}
+function sendBooking(event){
+ event.preventDefault();
+ const name=document.getElementById('name').value.trim();
+ const arrival=document.getElementById('arrival').value;
+ const departure=document.getElementById('departure').value;
+ const guests=document.getElementById('guests').value;
+ if(!name||!arrival||!departure||arrival>=departure){alert('Проверьте имя и даты. Выезд должен быть позже заезда.');return;}
+ const message='Здравствуйте! Хочу оставить заявку на бронирование через Armenia Vibes.\nЖильё: '+selectedProperty+'\nИмя: '+name+'\nЗаезд: '+arrival+'\nВыезд: '+departure+'\nГостей: '+guests;
+ window.open('https://wa.me/37498198987?text='+encodeURIComponent(message),'_blank');
+}
+</script>
+</body>
+</html>'''
+path = "/mnt/data/armenia-vibes-index.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+print(path)
 
- 
 
-Enforce HTTPS
-— Required for your site because you are using the default
 
