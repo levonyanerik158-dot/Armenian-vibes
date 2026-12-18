@@ -1,3 +1,5 @@
+from pathlib import Path
+
 html = r'''<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,9 +10,11 @@ html = r'''<!DOCTYPE html>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#faf9f5;color:#24352f}
-header{padding:20px 6%;display:flex;justify-content:space-between;background:white;align-items:center}
+header{padding:16px 6%;display:flex;justify-content:space-between;background:white;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{font-size:22px;font-weight:bold;color:#174b3d}
+.header-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 nav a{margin-left:12px;text-decoration:none;color:#33443c;font-size:14px}
+.language{padding:10px;border:1px solid #d6ddd8;border-radius:8px;background:#fff;color:#24352f;font-weight:bold}
 .hero{padding:65px 7%;background:linear-gradient(90deg,#102e28dd,#102e2840),url('https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1500') center/cover;color:white}
 .hero h1{font-size:40px;max-width:550px}
 .hero p{font-size:17px}
@@ -33,63 +37,102 @@ footer{text-align:center;padding:25px;color:#777}
 .modal-box label{font-size:14px;font-weight:bold}
 .close{float:right;background:#eee;color:#333}
 .submit{width:100%;background:#16834a}
-@media(max-width:600px){.hero h1{font-size:31px}nav a{font-size:12px;margin-left:6px}}
+@media(max-width:600px){.hero h1{font-size:31px}nav a{font-size:12px;margin-left:6px}header{align-items:flex-start}.header-right{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">ARMENIA VIBES</div>
-<nav><a href="#homes">Жильё</a><a href="#about">О нас</a><a href="#owner">Владельцам</a></nav>
+<div class="header-right">
+<nav><a href="#homes" data-i18n="navHomes">Жильё</a><a href="#about" data-i18n="navAbout">О нас</a><a href="#owner" data-i18n="navOwners">Владельцам</a></nav>
+<select class="language" id="language" aria-label="Language">
+<option value="ru">Русский</option><option value="hy">Հայերեն</option><option value="en">English</option>
+</select>
+</div>
 </header>
 <div class="hero">
-<h1>Открой Армению. Почувствуй атмосферу.</h1>
-<p>Найди место для своего идеального отдыха.</p>
-<button onclick="document.getElementById('homes').scrollIntoView({behavior:'smooth'})">Найти жильё</button>
+<h1 data-i18n="heroTitle">Открой Армению. Почувствуй атмосферу.</h1>
+<p data-i18n="heroText">Найди место для своего идеального отдыха.</p>
+<button onclick="document.getElementById('homes').scrollIntoView({behavior:'smooth'})" data-i18n="findHome">Найти жильё</button>
 </div>
 <section id="homes">
-<h2>Популярное жильё</h2>
-<p>Примеры жилья для демонстрации сайта.</p>
+<h2 data-i18n="popular">Популярное жильё</h2>
+<p data-i18n="demoNote">Примеры жилья для демонстрации сайта.</p>
 <div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800" alt="Квартира"><div class="info"><h3>Уютная квартира</h3><p class="location">Ереван, Армения</p><div class="price">15 000 ֏ / ночь</div><button onclick="book('Уютная квартира — Ереван')">Забронировать</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=800" alt="Дом"><div class="info"><h3>Дом среди природы</h3><p class="location">Дилижан, Армения</p><div class="price">25 000 ֏ / ночь</div><button onclick="book('Дом среди природы — Дилижан')">Забронировать</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800" alt="Вилла"><div class="info"><h3>Вилла для отдыха</h3><p class="location">Севан, Армения</p><div class="price">45 000 ֏ / ночь</div><button onclick="book('Вилла для отдыха — Севан')">Забронировать</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800" alt="Загородный дом"><div class="info"><h3>Горный уют</h3><p class="location">Цахкадзор, Армения</p><div class="price">30 000 ֏ / ночь</div><button onclick="book('Горный уют — Цахкадзор')">Забронировать</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800" alt="Apartment"><div class="info"><h3 data-i18n="home1">Уютная квартира</h3><p class="location" data-i18n="city1">Ереван, Армения</p><div class="price">15 000 ֏ <span data-i18n="perNight">/ ночь</span></div><button onclick="book('home1')" data-i18n="book">Забронировать</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=800" alt="House"><div class="info"><h3 data-i18n="home2">Дом среди природы</h3><p class="location" data-i18n="city2">Дилижан, Армения</p><div class="price">25 000 ֏ <span data-i18n="perNight">/ ночь</span></div><button onclick="book('home2')" data-i18n="book">Забронировать</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800" alt="Villa"><div class="info"><h3 data-i18n="home3">Вилла для отдыха</h3><p class="location" data-i18n="city3">Севан, Армения</p><div class="price">45 000 ֏ <span data-i18n="perNight">/ ночь</span></div><button onclick="book('home3')" data-i18n="book">Забронировать</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800" alt="Country house"><div class="info"><h3 data-i18n="home4">Горный уют</h3><p class="location" data-i18n="city4">Цахкадзор, Армения</p><div class="price">30 000 ֏ <span data-i18n="perNight">/ ночь</span></div><button onclick="book('home4')" data-i18n="book">Забронировать</button></div></div>
 </div>
 </section>
-<section class="about" id="about"><h2>Почему Armenia Vibes?</h2><p>Находи уютные квартиры, дома и виллы для отдыха по всей Армении.</p></section>
-<section class="owner" id="owner"><h2>У вас есть жильё?</h2><p>Станьте партнёром Armenia Vibes!</p><p>Свяжитесь с нами через WhatsApp.</p><a href="https://wa.me/37498198987?text=Здравствуйте!%20Хочу%20разместить%20жильё%20на%20Armenia%20Vibes." target="_blank" rel="noopener"><button>Стать партнёром</button></a></section>
+<section class="about" id="about"><h2 data-i18n="aboutTitle">Почему Armenia Vibes?</h2><p data-i18n="aboutText">Находи уютные квартиры, дома и виллы для отдыха по всей Армении.</p></section>
+<section class="owner" id="owner"><h2 data-i18n="ownerTitle">У вас есть жильё?</h2><p data-i18n="ownerText">Станьте партнёром Armenia Vibes!</p><p data-i18n="ownerContact">Свяжитесь с нами через WhatsApp.</p><a id="partnerLink" href="https://wa.me/37498198987" target="_blank" rel="noopener"><button data-i18n="partnerButton">Стать партнёром</button></a></section>
 <footer>© 2026 ARMENIA VIBES · Discover Armenia</footer>
 <div class="modal" id="booking"><div class="modal-box">
-<button class="close" onclick="closeBooking()">Закрыть ✕</button>
-<h2>Заявка на бронирование</h2><p id="property"></p>
+<button class="close" onclick="closeBooking()" data-i18n="close">Закрыть ✕</button>
+<h2 data-i18n="bookingTitle">Заявка на бронирование</h2><p id="property"></p>
 <form onsubmit="sendBooking(event)">
-<label for="name">Ваше имя</label><input id="name" required placeholder="Введите имя">
-<label for="arrival">Дата заезда</label><input id="arrival" type="date" required>
-<label for="departure">Дата выезда</label><input id="departure" type="date" required>
-<label for="guests">Количество гостей</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
-<button class="submit" type="submit">Отправить в WhatsApp</button>
+<label for="name" data-i18n="yourName">Ваше имя</label><input id="name" required data-i18n-placeholder="namePlaceholder" placeholder="Введите имя">
+<label for="arrival" data-i18n="arrival">Дата заезда</label><input id="arrival" type="date" required>
+<label for="departure" data-i18n="departure">Дата выезда</label><input id="departure" type="date" required>
+<label for="guests" data-i18n="guests">Количество гостей</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+<button class="submit" type="submit" data-i18n="sendWhatsApp">Отправить в WhatsApp</button>
 </form></div></div>
 <script>
-let selectedProperty='';
-function book(property){selectedProperty=property;document.getElementById('property').textContent=property;document.getElementById('booking').style.display='flex';}
-function closeBooking(){document.getElementById('booking').style.display='none';}
+const translations = {
+ru:{
+navHomes:"Жильё",navAbout:"О нас",navOwners:"Владельцам",heroTitle:"Открой Армению. Почувствуй атмосферу.",heroText:"Найди место для своего идеального отдыха.",findHome:"Найти жильё",popular:"Популярное жильё",demoNote:"Примеры жилья для демонстрации сайта.",home1:"Уютная квартира",home2:"Дом среди природы",home3:"Вилла для отдыха",home4:"Горный уют",city1:"Ереван, Армения",city2:"Дилижан, Армения",city3:"Севан, Армения",city4:"Цахкадзор, Армения",perNight:"/ ночь",book:"Забронировать",aboutTitle:"Почему Armenia Vibes?",aboutText:"Находи уютные квартиры, дома и виллы для отдыха по всей Армении.",ownerTitle:"У вас есть жильё?",ownerText:"Станьте партнёром Armenia Vibes!",ownerContact:"Свяжитесь с нами через WhatsApp.",partnerButton:"Стать партнёром",close:"Закрыть ✕",bookingTitle:"Заявка на бронирование",yourName:"Ваше имя",namePlaceholder:"Введите имя",arrival:"Дата заезда",departure:"Дата выезда",guests:"Количество гостей",sendWhatsApp:"Отправить в WhatsApp",badDates:"Проверьте имя и даты. Выезд должен быть позже заезда.",waIntro:"Здравствуйте! Хочу оставить заявку на бронирование через Armenia Vibes.",property:"Жильё",name:"Имя",checkin:"Заезд",checkout:"Выезд",guestCount:"Гостей"
+},
+hy:{
+navHomes:"Կացարաններ",navAbout:"Մեր մասին",navOwners:"Սեփականատերերին",heroTitle:"Բացահայտիր Հայաստանը։ Զգա մթնոլորտը։",heroText:"Գտիր կատարյալ հանգստի վայրը։",findHome:"Գտնել կացարան",popular:"Հանրաճանաչ կացարաններ",demoNote:"Կացարանների օրինակներ՝ կայքի ցուցադրման համար։",home1:"Հարմարավետ բնակարան",home2:"Տուն բնության գրկում",home3:"Հանգստի վիլլա",home4:"Լեռնային հարմարավետություն",city1:"Երևան, Հայաստան",city2:"Դիլիջան, Հայաստան",city3:"Սևան, Հայաստան",city4:"Ծաղկաձոր, Հայաստան",perNight:"/ գիշերը",book:"Ամրագրել",aboutTitle:"Ինչո՞ւ Armenia Vibes",aboutText:"Գտիր հարմարավետ բնակարաններ, տներ և վիլլաներ՝ հանգստի համար Հայաստանի ամբողջ տարածքում։",ownerTitle:"Ունե՞ք կացարան",ownerText:"Դարձեք Armenia Vibes-ի գործընկեր։",ownerContact:"Կապ հաստատեք մեզ հետ WhatsApp-ով։",partnerButton:"Դառնալ գործընկեր",close:"Փակել ✕",bookingTitle:"Ամրագրման հայտ",yourName:"Ձեր անունը",namePlaceholder:"Մուտքագրեք անունը",arrival:"Ժամանման ամսաթիվ",departure:"Մեկնման ամսաթիվ",guests:"Հյուրերի քանակը",sendWhatsApp:"Ուղարկել WhatsApp-ով",badDates:"Ստուգեք անունն ու ամսաթվերը։ Մեկնման օրը պետք է ուշ լինի ժամանման օրվանից։",waIntro:"Բարև ձեզ։ Ցանկանում եմ Armenia Vibes-ի միջոցով ամրագրման հայտ ուղարկել։",property:"Կացարան",name:"Անուն",checkin:"Ժամանում",checkout:"Մեկնում",guestCount:"Հյուրեր"
+},
+en:{
+navHomes:"Stays",navAbout:"About us",navOwners:"For owners",heroTitle:"Discover Armenia. Feel the atmosphere.",heroText:"Find the perfect place for your getaway.",findHome:"Find a stay",popular:"Popular stays",demoNote:"Sample listings for website demonstration.",home1:"Cozy apartment",home2:"House in nature",home3:"Holiday villa",home4:"Mountain retreat",city1:"Yerevan, Armenia",city2:"Dilijan, Armenia",city3:"Sevan, Armenia",city4:"Tsaghkadzor, Armenia",perNight:"/ night",book:"Request booking",aboutTitle:"Why Armenia Vibes?",aboutText:"Find cozy apartments, houses and villas for your stay across Armenia.",ownerTitle:"Do you have a property?",ownerText:"Become an Armenia Vibes partner!",ownerContact:"Contact us via WhatsApp.",partnerButton:"Become a partner",close:"Close ✕",bookingTitle:"Booking request",yourName:"Your name",namePlaceholder:"Enter your name",arrival:"Check-in date",departure:"Check-out date",guests:"Number of guests",sendWhatsApp:"Send via WhatsApp",badDates:"Please check your name and dates. Check-out must be after check-in.",waIntro:"Hello! I would like to submit a booking request through Armenia Vibes.",property:"Property",name:"Name",checkin:"Check-in",checkout:"Check-out",guestCount:"Guests"
+}
+};
+let currentLanguage="ru";
+let selectedPropertyKey="";
+function setLanguage(lang){
+ currentLanguage=translations[lang]?lang:"ru";
+ document.documentElement.lang=currentLanguage;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+   const key=el.getAttribute("data-i18n");
+   if(translations[currentLanguage][key]) el.textContent=translations[currentLanguage][key];
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+   const key=el.getAttribute("data-i18n-placeholder");
+   if(translations[currentLanguage][key]) el.placeholder=translations[currentLanguage][key];
+ });
+ if(selectedPropertyKey) document.getElementById("property").textContent=translations[currentLanguage][selectedPropertyKey];
+ document.getElementById("partnerLink").href="https://wa.me/37498198987?text="+encodeURIComponent(translations[currentLanguage].ownerText);
+}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+function book(propertyKey){
+ selectedPropertyKey=propertyKey;
+ document.getElementById("property").textContent=translations[currentLanguage][propertyKey];
+ document.getElementById("booking").style.display="flex";
+}
+function closeBooking(){document.getElementById("booking").style.display="none";}
 function sendBooking(event){
  event.preventDefault();
- const name=document.getElementById('name').value.trim();
- const arrival=document.getElementById('arrival').value;
- const departure=document.getElementById('departure').value;
- const guests=document.getElementById('guests').value;
- if(!name||!arrival||!departure||arrival>=departure){alert('Проверьте имя и даты. Выезд должен быть позже заезда.');return;}
- const message='Здравствуйте! Хочу оставить заявку на бронирование через Armenia Vibes.\nЖильё: '+selectedProperty+'\nИмя: '+name+'\nЗаезд: '+arrival+'\nВыезд: '+departure+'\nГостей: '+guests;
- window.open('https://wa.me/37498198987?text='+encodeURIComponent(message),'_blank');
+ const t=translations[currentLanguage];
+ const name=document.getElementById("name").value.trim();
+ const arrival=document.getElementById("arrival").value;
+ const departure=document.getElementById("departure").value;
+ const guests=document.getElementById("guests").value;
+ if(!name||!arrival||!departure||arrival>=departure){alert(t.badDates);return;}
+ const message=t.waIntro+"\n"+t.property+": "+t[selectedPropertyKey]+"\n"+t.name+": "+name+"\n"+t.checkin+": "+arrival+"\n"+t.checkout+": "+departure+"\n"+t.guestCount+": "+guests;
+ window.open("https://wa.me/37498198987?text="+encodeURIComponent(message),"_blank");
 }
+setLanguage("ru");
 </script>
 </body>
 </html>'''
-path = "/mnt/data/armenia-vibes-index.html"
-with open(path, "w", encoding="utf-8") as f:
-    f.write(html)
-print(path)
+
+path = Path("/mnt/data/armenia-vibes-multilingual.html")
+path.write_text(html, encoding="utf-8")
+print("Готово:", path)
+
 
 
 
